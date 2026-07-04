@@ -3,7 +3,7 @@ import { createPortal } from 'react-dom'
 
 // Reusable overlay panel: title + scrollable content + pixel X close button.
 // Closes on backdrop click, on the X, and on Esc.
-function Panel({ title, onClose, children }) {
+function Panel({ title, onClose, children, wide }) {
   const closeRef = useRef(null)
 
   // Lock background scroll on open; ALWAYS release it on close/unmount.
@@ -31,7 +31,7 @@ function Panel({ title, onClose, children }) {
   return createPortal(
     <div className="backdrop" onClick={onClose}>
       <div
-        className="panel"
+        className={wide ? 'panel panel--wide' : 'panel'}
         role="dialog"
         aria-modal="true"
         aria-label={title}
