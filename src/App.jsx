@@ -245,6 +245,32 @@ const SECTIONS = {
             </div>
           </div>
         </div>
+
+        {/* Mushroom Classification Model */}
+        <div className="proj-card">
+          <div className="proj-card-img proj-card-img--cover">
+            <img src="/proj-mushroom.png" alt="Mushroom classification model" />
+          </div>
+          <div className="proj-card-body">
+            <span className="proj-label">Machine Learning</span>
+            <h3 className="proj-title">Mushroom Classification Model</h3>
+            <p className="proj-desc">
+              A Decision Tree/SVM pipeline that classifies mushrooms as edible or poisonous with
+              99.9% accuracy, built from ~21,000 cleaned records with one-hot encoded features.
+            </p>
+            <div className="proj-tags">
+              {['Python', 'Scikit-learn', 'pandas'].map(t => (
+                <span key={t} className="proj-tag">{t}</span>
+              ))}
+            </div>
+            <div className="proj-footer">
+              <div className="proj-links">
+                <a href="https://colab.research.google.com/drive/1fxglAXuNpTQAs32F4dDJJcEdMYq5ZPjR?usp=sharing" className="proj-link" target="_blank" rel="noopener noreferrer">COLAB ↗</a>
+              </div>
+              <span className="proj-year">2026</span>
+            </div>
+          </div>
+        </div>
       </div>
     ),
   },
@@ -382,6 +408,7 @@ function App() {
   const [openKey, setOpenKey] = useState(null) // open panel section
   // blog overlay: null | { mode: 'index' } | { mode: 'post', index, fromIndex }
   const [blogView, setBlogView] = useState(null)
+  const [resumeOpen, setResumeOpen] = useState(false)
   const [loading, setLoading] = useState(true)
   const [fading, setFading] = useState(false)
   const [theme, setTheme] = useState('day')
@@ -608,7 +635,34 @@ function App() {
 
       {openKey && (
         <Panel title={SECTIONS[openKey].title} onClose={closePanel} wide={!!SECTIONS[openKey].wide}>
+          {openKey === 'violin' && (
+            <button type="button" className="resume-download-btn" onClick={() => setResumeOpen(true)}>
+              View Resume
+            </button>
+          )}
           {SECTIONS[openKey].body}
+        </Panel>
+      )}
+
+      {resumeOpen && (
+        <Panel title="Resume" onClose={() => setResumeOpen(false)} wide>
+          <iframe
+            src="/StephyDaiResume.pdf"
+            title="Stephy Dai Resume"
+            width="100%"
+            style={{ height: '65vh', border: 'none', borderRadius: '8px', display: 'block' }}
+          />
+          <div style={{ marginTop: '0.85rem', textAlign: 'right' }}>
+            <a
+              href="/StephyDaiResume.pdf"
+              download
+              target="_blank"
+              rel="noopener"
+              className="resume-download-btn"
+            >
+              ↓ Download
+            </a>
+          </div>
         </Panel>
       )}
 

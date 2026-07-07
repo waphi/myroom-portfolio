@@ -964,6 +964,31 @@ body {
   font-style: italic;
 }
 
+.panel-body .resume-download-btn {
+  display: inline-block;
+  padding: 0.45em 1.1em;
+  font-family: 'Minecraft', 'Press Start 2P', sans-serif;
+  font-size: clamp(0.6rem, 1.3vw, 0.75rem);
+  letter-spacing: 0.04em;
+  color: var(--panel-text);
+  background: var(--panel-bg);
+  border: 2px solid var(--panel-border);
+  border-radius: 6px;
+  text-decoration: none;
+  cursor: pointer;
+  appearance: none;
+  transition: background 120ms ease, color 120ms ease;
+}
+
+.panel-body .resume-download-btn:hover {
+  background: rgba(90, 138, 156, 0.15);
+}
+
+/* "View Resume" sits above education h3, not inside the scrollable content */
+.panel-body > .resume-download-btn {
+  margin-bottom: 1rem;
+}
+
 /* ---- wide panel (projects) ---- */
 .panel--wide {
   width: min(900px, 100%);
