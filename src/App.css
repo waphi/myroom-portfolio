@@ -284,6 +284,36 @@ section{ position:relative; z-index:1; }
 .proj-tags span{ font-size:.68rem; font-family:var(--pixel); background:var(--cream-2); padding:.25rem .55rem; border-radius:8px; }
 .proj-links a{ font-family:var(--pixel); font-size:.75rem; color:var(--pink); margin-right:1rem; }
 .proj-links a:hover{ text-decoration:underline; }
+.proj-play-btn{
+  font-family:var(--pixel); font-size:.75rem; letter-spacing:.02em; margin-right:1rem;
+  background:var(--navy); color:var(--cream); border:none; border-radius:999px;
+  padding:.45rem .95rem; cursor:pointer; transition: transform .15s ease, background .2s ease;
+}
+.proj-play-btn:hover{ background:#122a48; transform:translateY(-1px); }
+
+/* ---------- game play modal ---------- */
+.game-modal-overlay{
+  position:fixed; inset:0; z-index:200; background:rgba(26,61,101,.55);
+  display:flex; align-items:center; justify-content:center; padding:3vh 3vw;
+  backdrop-filter: blur(3px);
+}
+.game-modal{
+  width:min(900px, 94vw); height:min(650px, 88vh);
+  background:#fff; border-radius:18px; overflow:hidden;
+  display:flex; flex-direction:column;
+  box-shadow:0 40px 80px -20px rgba(0,0,0,.5);
+}
+.game-modal-bar{
+  display:flex; align-items:center; justify-content:space-between;
+  padding:.7rem 1.1rem; background:var(--navy); color:var(--cream);
+  font-family:var(--pixel); font-size:.85rem;
+}
+.game-modal-close{
+  background:none; border:none; color:var(--cream); font-size:1rem; cursor:pointer; line-height:1;
+  padding:.2rem .4rem;
+}
+.game-modal-close:hover{ color:var(--pink); }
+.game-modal-frame{ flex:1; width:100%; border:none; }
 
 /* ---------- blog ---------- */
 .blog{ padding:5rem 0; border-top:1px solid var(--line); }

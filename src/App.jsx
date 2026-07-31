@@ -65,6 +65,28 @@ const PROJECTS = [
       { label: 'COLAB ↗', href: 'https://colab.research.google.com/drive/1fxglAXuNpTQAs32F4dDJJcEdMYq5ZPjR?usp=sharing' },
     ],
   },
+  {
+    img: '/games/useless-stack/assets/ui/background-main.png',
+    label: 'GAME · REACT + MATTER.JS',
+    title: 'Useless Stack',
+    desc: "A physics-based stacking game full of intentionally useless objects — stack them as high as you can before it all comes crashing down.",
+    tags: ['React', 'TypeScript', 'Matter.js'],
+    links: [],
+    play: '/games/useless-stack/index.html',
+  },
+  {
+    img: '/proj-gitgarden.png',
+    label: 'DASHBOARD',
+    title: 'GitGarden',
+    desc: 'A repo visualizer that turns your GitHub repo into a living terrarium — each file is a plant, growing with lines of code, glowing when recently changed, and wilting when forgotten.',
+    tags: ['React', 'GitHub API'],
+    links: [
+      { label: 'GITHUB ↗', href: 'https://github.com/waphi/GitGarden' },
+    ],
+    play: '/projects/gitgarden/index.html',
+    playLabel: 'OPEN DASHBOARD ▶',
+    openInNewTab: true,
+  },
 ]
 
 const NEWS = [
@@ -167,6 +189,18 @@ function App() {
   const roomCardRef = useRef(null)
   const [loading, setLoading] = useState(true)
   const [fading, setFading] = useState(false)
+  const [playGame, setPlayGame] = useState(null) // { title, src } | null
+
+  useEffect(() => {
+    if (!playGame) return
+    const onKey = (e) => { if (e.key === 'Escape') setPlayGame(null) }
+    document.body.style.overflow = 'hidden'
+    window.addEventListener('keydown', onKey)
+    return () => {
+      document.body.style.overflow = ''
+      window.removeEventListener('keydown', onKey)
+    }
+  }, [playGame])
 
   useEffect(() => {
     document.body.style.overflow = 'hidden'
@@ -214,7 +248,7 @@ function App() {
       </nav>
 
       <header className="hero wrap">
-        <p className="eyebrow">CIS @ Bentley University · Milton, MA</p>
+        <p className="eyebrow">CIS @ Bentley University · Boston, MA</p>
         <h1 className="headline">
           hi, i'm stephy — i <a onClick={() => jumpTo('about')}>design intuitive interfaces</a>,{' '}
           <a onClick={() => jumpTo('projects')}>build AI-powered projects</a>, and prototype{' '}
@@ -350,6 +384,18 @@ function App() {
                     {p.tags.map((t) => <span key={t}>{t}</span>)}
                   </div>
                   <div className="proj-links">
+                    {p.play && (
+                      <button
+                        className="proj-play-btn"
+                        onClick={() =>
+                          p.openInNewTab
+                            ? window.open(p.play, '_blank', 'noopener,noreferrer')
+                            : setPlayGame({ title: p.title, src: p.play })
+                        }
+                      >
+                        {p.playLabel || 'PLAY ▶'}
+                      </button>
+                    )}
                     {p.links.map((l) => (
                       <a key={l.label} href={l.href} target="_blank" rel="noopener noreferrer">{l.label}</a>
                     ))}
@@ -425,12 +471,29 @@ function App() {
               📄 Resume
             </a>
           </div>
-          <p className="footer-bottom">© 2026 STEPHY DAI · MILTON, MA</p>
+          <p className="footer-bottom">© 2026 STEPHY DAI · BOSTON, MA</p>
         </div>
       </section>
 
       <img className="cat-corner" src="/catlogo.png" alt="" />
       </main>
+
+      {playGame && (
+        <div className="game-modal-overlay" onClick={() => setPlayGame(null)}>
+          <div className="game-modal" onClick={(e) => e.stopPropagation()}>
+            <div className="game-modal-bar">
+              <span>{playGame.title}</span>
+              <button className="game-modal-close" onClick={() => setPlayGame(null)} aria-label="Close">✕</button>
+            </div>
+            <iframe
+              className="game-modal-frame"
+              src={playGame.src}
+              title={playGame.title}
+              allow="fullscreen"
+            />
+          </div>
+        </div>
+      )}
     </>
   )
 }
