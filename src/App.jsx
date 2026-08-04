@@ -24,7 +24,7 @@ const POSTS = [
     excerpt:
       "My friends and I went on a trip to San Francisco. By the end of the trip, they were totally sick of exploring...",
     body: [
-      "Recently, my friends and I went on a trip to San Francisco, where one of my friends lives. By the end of the trip, they were totally sick of exploring — which is fair, considering we'd been there for a week at that point. But I didn't feel like I had explored enough. I hadn't side-quested enough. So I decided not to wait for them and just go alone. A 19-year-old girl exploring a brand-new city, completely unfamiliar and unknown to her. So that's exactly what I did.",
+      "Recently, my friends and I went on a trip to San Francisco, where one of my friends lives. By the end of the trip, they were totally sick of exploring — which is fair, considering we'd been there for a week at that point. But I didn't feel like I had explored enough. I hadn't side-quested enough. So I decided not to wait for them and just go alone. A girl exploring a brand-new city, completely unfamiliar and unknown to her. So that's exactly what I did.",
       "I went online and searched for events happening nearby, and what I found was crazy: a hackathon right in the city hosted by GitHub. I immediately signed up, got accepted, and spent the day hacking away with new people, eating ridiculously good food, and learning a whole bunch of new things.",
       "And after the hackathon, you didn't think I went straight back to the house, did you? Of course not. I went exploring some more. And you wouldn't guess what happened next. I somehow walked right into a public rave concert. With my heavy laptop still on my back and a bag full of hackathon merch, I raved away with a bunch of complete strangers.",
       "Those two days I spent exploring by myself completely changed the way I think. I realized I don't need to wait for other people to do the things I want to do. I don't need a group to try something new, go somewhere interesting, or chase a random opportunity. If I want to do something, I'll just do it alone. And honestly, some of the best memories I've made have come from those little solo side quests.",
@@ -351,7 +351,7 @@ function App() {
             </div>
             <div>
               <p className="about-bio">
-                hi! i'm stephy dai, a 19-year-old CIS (computer information systems) student at bentley university.
+                hi! i'm stephy dai, a CIS (computer information systems) student at bentley university.
                 i enjoy building datasets for machine learning and experience design (ui/ux). outside of that, i love
                 picking up all kinds of hobbies — clay sculpture, 3d design, filmmaking, robotics, and music. all in
                 all, i'm just a simple girl who loves combining tech and art to make something unique and fun :)
