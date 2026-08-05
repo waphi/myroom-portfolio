@@ -260,7 +260,7 @@ function App() {
         <div className="btn-row">
           <button className="btn" onClick={() => jumpTo('projects')}>see projects ↓</button>
           <button className="btn ghost" onClick={() => jumpTo('contact')}>say hi</button>
-          <a className="btn ghost" href="/StephyDaiResume.pdf" download>download resume ⭳</a>
+          <a className="btn ghost" href="/StephyDaiResume.pdf" download>download resume</a>
         </div>
 
         <div className="concept-toggle-row">
