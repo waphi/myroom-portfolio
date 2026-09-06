@@ -34,6 +34,16 @@ const POSTS = [
 
 const PROJECTS = [
   {
+    img: '/proj-tableau.png',
+    label: 'DATA VISUALIZATION · TABLEAU PUBLIC',
+    title: 'Where Chinese America Lives',
+    desc: 'An interactive Tableau dashboard mapping the Chinese American diaspora across the U.S. using Census ACS estimates (2016–2024): where communities are concentrated, how fast they’re growing, and how language retention shifts by state.',
+    tags: ['Tableau', 'Data Viz', 'U.S. Census ACS'],
+    links: [
+      { label: 'VIEW ON TABLEAU ↗', href: 'https://public.tableau.com/app/profile/stephy.dai/viz/WhereChineseAmericaLives/Dashboard1?publish=yes' },
+    ],
+  },
+  {
     img: '/proj-busybee.png',
     label: 'MERRIMACK FIDHACKS 2026 · 2ND PLACE',
     title: 'Busy Bee',
@@ -108,16 +118,12 @@ const CHIPS = [
 ]
 
 // Each hotspot maps a room object -> the section it opens.
-// crop values are pre-computed crops of /room-cleanhd.png (1711x952) at 0.62 scale —
-// see App.css .fi-* classes for the matching background-position/size.
 const HOTSPOTS = [
-  { key: 'piano', tag: 'about me', target: 'about', className: 'fi-piano', dot: { left: '21.5%', top: '54.5%' } },
-  { key: 'couch', tag: 'resume & contact', target: 'contact', className: 'fi-couch', dot: { left: '37.5%', top: '47%' } },
-  { key: 'avocado', tag: 'projects', target: 'projects', className: 'fi-avocado', dot: { left: '63.5%', top: '48.5%' } },
-  { key: 'desk', tag: 'blog', target: 'blog', className: 'fi-desk', dot: { left: '77.5%', top: '60%' } },
+  { key: 'piano', tag: 'about me', target: 'about', dot: { left: '21.5%', top: '54.5%' } },
+  { key: 'couch', tag: 'resume & contact', target: 'contact', dot: { left: '37.5%', top: '47%' } },
+  { key: 'avocado', tag: 'projects', target: 'projects', dot: { left: '63.5%', top: '48.5%' } },
+  { key: 'desk', tag: 'blog', target: 'blog', dot: { left: '77.5%', top: '60%' } },
 ]
-
-const SPARKLE_GLYPHS = ['+', '+', '✦', '·']
 
 function jumpTo(id) {
   document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
@@ -143,24 +149,35 @@ function useReveal() {
   }, [])
 }
 
-function Sparkles() {
-  const [dots] = useState(() =>
-    Array.from({ length: 22 }, () => ({
-      top: `${(Math.random() * 100).toFixed(1)}%`,
-      left: `${(Math.random() * 100).toFixed(1)}%`,
-      size: `${(10 + Math.random() * 14).toFixed(0)}px`,
-      delay: `${(Math.random() * 3).toFixed(2)}s`,
-      glyph: SPARKLE_GLYPHS[Math.floor(Math.random() * SPARKLE_GLYPHS.length)],
-    })),
-  )
+// Types out `text` one character at a time, then leaves a blinking cursor.
+function Typewriter({ text, speed = 38, startDelay = 300, className }) {
+  const [count, setCount] = useState(0)
+  const [done, setDone] = useState(false)
+
+  useEffect(() => {
+    let i = 0
+    let interval
+    const startTimer = setTimeout(() => {
+      interval = setInterval(() => {
+        i += 1
+        setCount(i)
+        if (i >= text.length) {
+          clearInterval(interval)
+          setDone(true)
+        }
+      }, speed)
+    }, startDelay)
+    return () => {
+      clearTimeout(startTimer)
+      clearInterval(interval)
+    }
+  }, [text, speed, startDelay])
+
   return (
-    <div className="float-sparkles" aria-hidden="true">
-      {dots.map((d, i) => (
-        <span key={i} style={{ top: d.top, left: d.left, fontSize: d.size, animationDelay: d.delay }}>
-          {d.glyph}
-        </span>
-      ))}
-    </div>
+    <p className={className}>
+      {text.slice(0, count)}
+      <span className={`type-cursor${done ? ' blink' : ''}`}>|</span>
+    </p>
   )
 }
 
@@ -184,12 +201,12 @@ function LoadingScreen({ fading }) {
 
 function App() {
   useReveal()
-  const [concept, setConcept] = useState('floating') // 'floating' | 'room'
   const [openPosts, setOpenPosts] = useState({})
   const roomCardRef = useRef(null)
   const [loading, setLoading] = useState(true)
   const [fading, setFading] = useState(false)
   const [playGame, setPlayGame] = useState(null) // { title, src } | null
+  const [showResume, setShowResume] = useState(false)
 
   useEffect(() => {
     if (!playGame) return
@@ -201,6 +218,17 @@ function App() {
       window.removeEventListener('keydown', onKey)
     }
   }, [playGame])
+
+  useEffect(() => {
+    if (!showResume) return
+    const onKey = (e) => { if (e.key === 'Escape') setShowResume(false) }
+    document.body.style.overflow = 'hidden'
+    window.addEventListener('keydown', onKey)
+    return () => {
+      document.body.style.overflow = ''
+      window.removeEventListener('keydown', onKey)
+    }
+  }, [showResume])
 
   useEffect(() => {
     document.body.style.overflow = 'hidden'
@@ -219,7 +247,7 @@ function App() {
   const togglePost = (i) => setOpenPosts((p) => ({ ...p, [i]: !p[i] }))
 
   const onRoomMouseMove = (e) => {
-    if (concept !== 'room' || !roomCardRef.current) return
+    if (!roomCardRef.current) return
     const r = roomCardRef.current.getBoundingClientRect()
     const x = (e.clientX - r.left) / r.width - 0.5
     const y = (e.clientY - r.top) / r.height - 0.5
@@ -236,7 +264,7 @@ function App() {
       <nav className="nav">
         <div className="nav-logo">
           <img src="/catlogo.png" alt="" />
-          Stephy Dai
+          <span>Stephy Dai</span>
         </div>
         <ul className="nav-links">
           <li><a onClick={() => jumpTo('about')}>About</a></li>
@@ -249,50 +277,28 @@ function App() {
 
       <header className="hero wrap">
         <p className="eyebrow">CIS @ Bentley University · Boston, MA</p>
-        <h1 className="headline">
-          hi, i'm stephy — i <a onClick={() => jumpTo('about')}>design intuitive interfaces</a>,{' '}
-          <a onClick={() => jumpTo('projects')}>build AI-powered projects</a>, and prototype{' '}
-          <a onClick={() => jumpTo('blog')}>creative ideas</a> that blend logic with a little bit of magic.
-        </h1>
-        <p className="hero-sub">
-          Undergrad CIS student, chronic hobby collector, and music lover — currently exploring UI/UX, ML, and XR at Bentley.
+        <h1 className="headline">hi, i'm stephy dai</h1>
+        <Typewriter
+          className="hero-typed"
+          text="cis at bentley, building fun apps, chronic hobbiest"
+        />
+        <p className="hero-story">
+          my first "venture" started when i was 10, selling slime i'd post on instagram. then it was jewelry
+          when i was 14. creativity and scrappiness have always been a big part of who i am, and i found so much
+          joy in sharing my craft with anyone who was interested in it. my first spark with tech came in 6th
+          grade, when i got introduced to a raspberry pi. the possibilities felt endless. i coded it to run mini
+          games, show the weather, and pop up cute little messages for my friends. now instead of slime and
+          jewelry, i'm building apps and trying to teach the world what i've picked up along the way. still
+          selling something, i guess, just ideas now instead of diy crafts.
         </p>
         <div className="btn-row">
           <button className="btn" onClick={() => jumpTo('projects')}>see projects ↓</button>
           <button className="btn ghost" onClick={() => jumpTo('contact')}>say hi</button>
-          <a className="btn ghost" href="/StephyDaiResume.pdf" download>download resume</a>
-        </div>
-
-        <div className="concept-toggle-row">
-          <span className="concept-toggle-label">pick a vibe:</span>
-          <div className="concept-toggle">
-            <button className={concept === 'floating' ? 'active' : ''} onClick={() => setConcept('floating')}>
-              floating items
-            </button>
-            <button className={concept === 'room' ? 'active' : ''} onClick={() => setConcept('room')}>
-              room view
-            </button>
-          </div>
-          <span className="concept-hint">← click around, both are clickable</span>
+          <button className="btn ghost" onClick={() => setShowResume(true)}>resume</button>
         </div>
 
         <div className="hero-visual" onMouseMove={onRoomMouseMove} onMouseLeave={onRoomMouseLeave}>
-          <div className={`concept-floating${concept === 'floating' ? ' active' : ''}`}>
-            <Sparkles />
-            {HOTSPOTS.map((h) => (
-              <button
-                key={h.key}
-                className={`float-item ${h.className}`}
-                onClick={() => jumpTo(h.target)}
-                aria-label={h.tag}
-              >
-                <div className="float-item-crop" />
-                <span className="float-tag">{h.tag}</span>
-              </button>
-            ))}
-          </div>
-
-          <div className={`concept-room${concept === 'room' ? ' active' : ''}`}>
+          <div className="concept-room">
             <div className="room-card" ref={roomCardRef}>
               <img src="/room-cleanhd.png" alt="Stephy's cozy pixel-art room" />
               {HOTSPOTS.map((h) => (
@@ -490,6 +496,22 @@ function App() {
               src={playGame.src}
               title={playGame.title}
               allow="fullscreen"
+            />
+          </div>
+        </div>
+      )}
+
+      {showResume && (
+        <div className="game-modal-overlay" onClick={() => setShowResume(false)}>
+          <div className="game-modal" onClick={(e) => e.stopPropagation()}>
+            <div className="game-modal-bar">
+              <span>Stephy Dai — Resume</span>
+              <button className="game-modal-close" onClick={() => setShowResume(false)} aria-label="Close">✕</button>
+            </div>
+            <iframe
+              className="game-modal-frame"
+              src="/StephyDaiResume.pdf"
+              title="Stephy Dai Resume"
             />
           </div>
         </div>
