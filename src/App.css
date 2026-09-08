@@ -24,7 +24,7 @@
   --headline: 'Helvetica Neue', Helvetica, Arial, sans-serif;
   --pixel: 'Pixelify Sans', 'Silkscreen', sans-serif;
   --mono-pixel: 'Minecraft', 'Press Start 2P', monospace;
-  --body: 'M PLUS Rounded 1c', sans-serif;
+  --body: 'Helvetica Neue', Helvetica, Arial, sans-serif;
 }
 
 /* neutralize the leftover Vite-template #root box from index.css so this

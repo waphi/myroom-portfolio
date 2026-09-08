@@ -416,7 +416,7 @@ function App() {
       <section className="blog reveal" id="blog">
         <div className="wrap">
           <p className="sec-eyebrow">BLOG</p>
-          <h2 className="sec-title">Words, sometimes</h2>
+          <h2 className="sec-title">the thoughts in my brain</h2>
           <div className="blog-grid">
             {POSTS.map((post, i) => (
               <article
