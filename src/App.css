@@ -92,7 +92,7 @@ section{ position:relative; z-index:1; }
 }
 .nav-logo{ font-family: var(--display); font-size:1.55rem; color:var(--navy); display:flex; align-items:center; gap:.5rem; }
 .nav-logo img{ width:26px; height:26px; object-fit:contain; image-rendering:pixelated; }
-.nav-logo span{ padding-left:.35rem; }
+.nav-logo span{ padding-left:.35rem; white-space:nowrap; }
 .nav-links{ display:flex; gap:1.9rem; list-style:none; margin:0; padding:0; font-family:var(--pixel); font-size:.82rem; letter-spacing:.03em; }
 .nav-links a{ position:relative; padding-bottom:3px; }
 .nav-links a::after{
@@ -101,9 +101,15 @@ section{ position:relative; z-index:1; }
 }
 .nav-links a:hover::after{ width:100%; }
 @media (max-width:720px){ .nav-links{ gap:1rem; font-size:.68rem; } }
+@media (max-width:640px){
+  .nav{ flex-direction:column; align-items:flex-start; gap:.7rem; padding:1rem 6vw; }
+  .nav-logo{ font-size:1.3rem; }
+  .nav-links{ flex-wrap:wrap; row-gap:.5rem; }
+}
 
 /* ---------- hero ---------- */
-.hero{ padding:5.5rem 0 3rem; position:relative; z-index:1; }
+.hero{ padding-top:5.5rem; padding-bottom:3rem; position:relative; z-index:1; }
+@media (max-width:640px){ .hero{ padding-top:2.4rem; } }
 .eyebrow{
   font-family: var(--pixel); font-size:.85rem; letter-spacing:.06em; color: var(--teal);
   display:flex; align-items:center; gap:.6rem; margin-bottom:1.6rem;
